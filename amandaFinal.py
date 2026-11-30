@@ -623,7 +623,7 @@ class shopFrame(ctk.CTkFrame):
 #Retourne le nombre de clicks restant
 
 
-class fishing():
+class Fishing():
         
         def __init__(self, data, user):
             self.data = data

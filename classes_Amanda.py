@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 ##individuel
-from amandaFinal import shopFrame, fishing
+from amandaFinal import shopFrame, Fishing
 import pygame #sons
 
 
@@ -760,7 +760,7 @@ class GameScreen(ctk.CTkFrame):
         self.master.play_sound(r"assets/water-splash.wav")
 
         #appelle la fonction fishing
-        self.fishing = fishing(self.master.data, self.master.user)
+        self.fishing = Fishing(self.master.data, self.master.user)
 
         self.fish_button.configure(text = "Patientez...", state = 'disabled')
         self.wait_job = self.after(self.fishing.wait_time, self.start_bite)
