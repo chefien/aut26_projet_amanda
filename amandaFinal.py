@@ -7,6 +7,8 @@ from classe_khadija import ImageConfig, GifImage
 from classes_Émilie import Catch
 
 
+#Création du magasin, gère le changement d'onglets, affiche le prix moyen des poissons et l'argent bonus suite aux améliorations
+#Achat des poissons par un Poissonnier, et Achat d'améliorations
 
 class shopFrame(ctk.CTkFrame):
 
@@ -27,13 +29,24 @@ class shopFrame(ctk.CTkFrame):
 
         btn_font = ("arial", 14, "bold") #comme ca c'est pareil partout
         ##vente
-        self.btn_vente = ctk.CTkButton(self.nav_frame, text="vente", font=btn_font, fg_color="#fdfbf2", text_color="#000000", hover_color="#e2dbc0", command=lambda: self.switch_shop_tab("vente"))
+        self.btn_vente = ctk.CTkButton(self.nav_frame, text="Vente", 
+                                       font=btn_font, fg_color="#fdfbf2", 
+                                       text_color="#000000", hover_color="#e2dbc0", 
+                                       command=lambda: self.switch_shop_tab("vente"))
         self.btn_vente.pack(side="left", padx=20,pady=(15, 5))
+
         ##achat
-        self.btn_shop = ctk.CTkButton(self.nav_frame, text="achats", font=btn_font, fg_color="#fdfbf2", text_color="#000000", hover_color="#e2dbc0", command=lambda: self.switch_shop_tab("achats"))
+        self.btn_shop = ctk.CTkButton(self.nav_frame, text="Améliorations", 
+                                      font=btn_font, fg_color="#fdfbf2", 
+                                      text_color="#000000", hover_color="#e2dbc0", 
+                                      command=lambda: self.switch_shop_tab("achats"))
         self.btn_shop.pack(side="left", padx=20,pady=(15, 5))
+
         ##comparaison
-        self.btn_comparaison = ctk.CTkButton(self.nav_frame, text="comparaison prix de ventes", font=btn_font, fg_color="#fdfbf2", text_color="#000000", hover_color="#e2dbc0", command=lambda: self.switch_shop_tab("comparaison"))
+        self.btn_comparaison = ctk.CTkButton(self.nav_frame, text="Prix des poissons", 
+                                             font=btn_font, fg_color="#fdfbf2", 
+                                             text_color="#000000", hover_color="#e2dbc0",
+                                               command=lambda: self.switch_shop_tab("comparaison"))
         self.btn_comparaison.pack(side="left", padx=20,pady=(15, 5))
 
 
@@ -63,9 +76,11 @@ class shopFrame(ctk.CTkFrame):
             widget.destroy()
         plt.close('all')
 
+        #Dépendant de quel onglet a été cliqué, on appel une différente fonction
+
         if tab_name == "vente":
             self.create_vente_view()
-            self.dialogue_lbl.configure(text="- Montre moi tes poissons!")
+            self.dialogue_lbl.configure(text="- Montre-moi tes poissons!")
 
         elif tab_name == "achats":
             self.create_shop_view()
@@ -75,7 +90,7 @@ class shopFrame(ctk.CTkFrame):
             self.create_comparaison_view()
             self.dialogue_lbl.configure(text="- Mes prix du marché!")
 
-        self.reset_shop_ui(tab_name)
+        self.reset_shop_ui(tab_name) #Cela nettoie les onglets à l'état de base
 
     def reset_shop_ui(self,tab_name):
         self.current_fishes_sale = []
@@ -113,7 +128,7 @@ class shopFrame(ctk.CTkFrame):
         self.selection_frame.grid(row=0, column=1, sticky="nsew", padx=10, pady=10)
         
         self.sel_title = ctk.CTkLabel(self.selection_frame, 
-                                 text="Aucun poisson de selectionné", 
+                                 text="Aucun poisson sélectionné", 
                                  font=("arial", 16, "bold"),
                                  wraplength=180)
         self.sel_title.pack(pady=10)
@@ -136,6 +151,8 @@ class shopFrame(ctk.CTkFrame):
         self.inventory_dict = dict()
 
         seen_names = set()
+
+        #Uniquement les types de poissons attrapés sont visibles
 
         for catch in self.master_app.user.getUserInventory():
             name = catch.getName()
@@ -173,7 +190,6 @@ class shopFrame(ctk.CTkFrame):
 
         for btn in self.inventory_dict.values():
             btn.configure(border_width = 0)
-        print(fish_name)
         #ajouter une bordure verte
         self.inventory_dict[fish_name].configure(border_width = 2)
 
@@ -182,9 +198,11 @@ class shopFrame(ctk.CTkFrame):
         self.update_sale_button()
 
     def show_list_selection(self,fish_name):
-        #nmb of fishes
+
+        #La clé est une instance du poisson, sa valeur est le bouton
         self.selection_inv_dict = dict()
 
+        #Une liste des poissons qui sont du même type
         list_selection = [
             f for f in self.master_app.user.getUserInventory()
             if f.getName() == fish_name
@@ -192,10 +210,12 @@ class shopFrame(ctk.CTkFrame):
 
         self.sel_title.configure(text = f'Sélection : {fish_name}')
 
+        #On enlève l'ancienne selection, sauf le label qui affiche le nom du poisson
         for widget in self.selection_frame.winfo_children():
             if widget != self.sel_title:
                 widget.destroy()
 
+        #Un bouton qui permet de selectionner tous les poissons du même type
         self.full_select_btn = ctk.CTkButton(self.selection_frame, 
                                    fg_color="#e4866c", 
                                    hover_color="#dc6130",
@@ -221,12 +241,17 @@ class shopFrame(ctk.CTkFrame):
             button.pack(padx = 5, pady = 5, fill = 'x')
 
             self.selection_inv_dict[i] = button
+
+## les prochaines fonctions permettent de sélectionner les poissons du même type de différentes façons
+
+    ##Tous les poissons dans la liste
     def selected_all_fish(self):
         for fish in self.selection_inv_dict:
             if fish not in self.current_fishes_sale:
                 self.add_selected_list_fish(fish)
-        self.full_select_btn.configure(text = 'Tout desélectionner', command = self.selected_no_fish)
-    
+        self.full_select_btn.configure(text = 'Tout désélectionner', command = self.selected_no_fish)
+
+    #Aucun poisson
     def selected_no_fish(self):
         
         for fish in self.selection_inv_dict:
@@ -234,15 +259,15 @@ class shopFrame(ctk.CTkFrame):
                 self.remove_selected_list_fish(fish)
         self.full_select_btn.configure(text = 'Tout sélectionner', command = self.selected_all_fish)
 
+    #Un poisson spécific est selectionné
     def add_selected_list_fish(self, fish):
-        #change button to deselect
-        #add it to a self.list
-
+        
         self.selection_inv_dict[fish].configure(fg_color = "#cbc7b6", 
                                                 command = lambda i=fish: self.remove_selected_list_fish(i))
         self.current_fishes_sale.append(fish)
         self.update_sale_button()
-    
+
+    #Un poisson spécific est sélectionné
     def remove_selected_list_fish(self,fish):
         self.selection_inv_dict[fish].configure(fg_color="#e8e6dd", 
                                                 hover_color="#cbc7b6", 
@@ -257,14 +282,17 @@ class shopFrame(ctk.CTkFrame):
         self.dialogue_lbl.configure(text="- Miam !")
         self.master_app.user.addUserMoney(self.get_sale_amount())
 
+        #Nouvel inventaire sans les poissons qui appartiennent à la transaction
         newInventory = [fish for fish in self.master_app.user.getUserInventory() if fish not in self.current_fishes_sale]
 
+        #Modifie l'état des poissons dans l'inventaire totale s'ils sont vendus
         newTotalInventory = []
         for sold in self.master_app.user.getUserTotalInventory():
             if sold in self.current_fishes_sale:    
                 sold.setIsSold(True)
             newTotalInventory.append(sold)
-        
+
+        #Transaction finie, il n'y a plus de poissons de sélectionnés
         self.current_fishes_sale = []
         self.update_sale_button()
         
@@ -294,15 +322,16 @@ class shopFrame(ctk.CTkFrame):
             widget.destroy()
 
         self.place_inventory_grid()
+        #Si ce n'est pas tous les poissons du même type qui ont été vendu
         if hasattr(self, "current_selected_name") and self.current_selected_name in self.inventory_dict:
-            self.selected_fish(self.current_selected_name)
+            self.selected_fish(self.current_selected_name) #On réinitialise la sélection sans la déselectionner
         else:
-            for widget in self.selection_frame.winfo_children():
+            for widget in self.selection_frame.winfo_children(): #Sinon on enlève tout
                 if widget != self.sel_title:
                     widget.destroy()
-            self.sel_title.configure(text="Aucun poisson de selectionné")
+            self.sel_title.configure(text="Aucun poisson sélectionné")
 
-
+        #Afin que l'argent disponible soit mise à jour
         self.money_label.configure(text=f"Poissonnier\nargent: {self.master_app.user.getUserMoney()} $")
 
 
@@ -368,7 +397,7 @@ class shopFrame(ctk.CTkFrame):
             self.dialogue_lbl.configure(text="- Voici ce que j'ai à vendre!")
             self.action_btn.configure(text=f"Acheter\n({price}$)", command=self.confirm_purchase)
         else:
-            self.dialogue_lbl.configure(text="- Tu n'as pas assez d'argent, revient plus tard !")
+            self.dialogue_lbl.configure(text="- Tu n'as pas assez d'argent, reviens plus tard !")
             self.action_btn.configure(text=f"Pas assez!\n({price}$)", command=None)
 
     def confirm_purchase(self):
@@ -383,11 +412,12 @@ class shopFrame(ctk.CTkFrame):
             return
         
         self.master_app.play_sound(r"assets/pay.wav")
-        self.dialogue_lbl.configure(text="- :) ")
 
         user.addUserMoney(-price)
         user.getPurchasedUpgrades().append(self.selected_card_id)
 
+        #Dépendant du type de upgrade choisit, il modifie le temps, le prix de vente, ou le nombre de clics
+        
         stat = info["stat"]
         amount = info["amount"]
         if stat == "bonus_time":
@@ -466,6 +496,7 @@ class shopFrame(ctk.CTkFrame):
         if len(average_price_bonus_list)>0:
             y_total = np.array(average_price_bonus_list)
             y_diff = y_total-y_base
+
         #je créer des fausses bars afin de créer une legende custom
 
         for rarity_name in self.master_app.data.rarities:
@@ -536,7 +567,7 @@ class shopFrame(ctk.CTkFrame):
         self.vendor_img_frame.pack(pady=5)
         self.vendor_img_frame.pack_propagate(False)
         
-        self.vendor_gif = GifImage(self.vendor_img_frame, r"assets\cat_vendor.gif",210,252,40)
+        self.vendor_gif = GifImage(self.vendor_img_frame, r"assets/cat_vendor.gif",210,252,40)
         self.vendor_gif.pack(expand=True, fill="both")
 
         #modifie dependant de ce qui se passe
@@ -584,6 +615,13 @@ class shopFrame(ctk.CTkFrame):
 
         return 0
         
+#S'occupe de la logique de pêche dans une seule fonction
+#Temps d'attente
+#Si le poisson fut attrapé
+#Obtiens l'objet à attraper 
+#Ratio entre 0 et 1
+#Retourne le nombre de clicks restant
+
 
 class fishing():
         
@@ -598,7 +636,7 @@ class fishing():
             self.total_clicks = self.catch.getNbClicks()
 
             if self.total_clicks<=0:
-                self.total_clicks = 10 #pour éviter la div par 0
+                self.total_clicks = 10 #pour éviter la div par 0 pour le ratio
 
             self.clicks_left = self.total_clicks
             self.ratio = 0

@@ -193,17 +193,24 @@ class SavingSystem():
                 catchTemp.setName(df.loc[i,"Name"])
                 catchTemp.setWeight(float(df.loc[i,"Weight"]))
                 catchTemp.setSize(float(df.loc[i,"Size"]))
-                catchTemp.setIsFish(bool(df.loc[i,"IsFish"]))
+
                 catchTemp.setDescription(df.loc[i,"Description"])
                 catchTemp.setRarity(df.loc[i,"Rarity"])
-                catchTemp.setTimeFishing(df.loc[i,"TimeFishing"])
-                catchTemp.setIsSold(bool(df.loc[i, "IsSold"]))
 
-                if df.loc[i, 'IsSold'] == False:
-                    tempInv.append(catchTemp)
+                catchTemp.setTimeFishing(df.loc[i,"TimeFishing"])
+
+                if str(df.loc[i, 'IsFish']) == 'True':
+                    catchTemp.setIsFish(True)
+                else:
+                    catchTemp.setIsFish(False)
+
+                if str(df.loc[i, 'IsSold']) == 'True':
+                    catchTemp.setIsSold(True)
+                else:
+                    catchTemp.setIsSold(False)
+                    tempInv.append(catchTemp) #Ajout a un inventaire supplementaire, soit l'inventaire ''actuel''
 
                 tempTotalInv.append(catchTemp)
-
 
             self.inventory = tempInv 
             self.total_inventory = tempTotalInv

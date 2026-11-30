@@ -2,7 +2,7 @@
 
 
 import customtkinter as ctk
-from classes_Émilie import User, Catch, Timer
+from classes_Émilie import User, Timer
 from classe_khadija import ImageConfig, Data, SavingSystem, GifImage
 from PIL import Image, ImageEnhance
 import sys
@@ -16,66 +16,63 @@ from amandaFinal import shopFrame, fishing
 import pygame #sons
 
 
-
+#Écran d'accueil, la position et les boutons modifient si une partie est déjà en cours.
+#Nouvelle partie, Continuer, Charger, Fermer
 class TitleScreen(ctk.CTkFrame):
     def __init__(self, master):
         super().__init__(master)
 
         #image pour le background
-        bg = ImageConfig(r"assets/mainMenu.jpeg", self.master.window_width,self.master.window_height)
+        bg = ImageConfig(r"assets/mainMenu.png", self.master.window_width,self.master.window_height)
 
         self.bg_label = ctk.CTkLabel(self, text = '', image = bg.getImage())
         self.bg_label.place(x = 0, y = 0, relwidth = 1, relheight = 1)
 
-        self.menu_card = ctk.CTkFrame(
-            self, 
-            fg_color="#f1e9c8",
-            width=400
-        )
-        self.menu_card.place(relx=0.5, rely=0.5, anchor="center")
-
-        # Titre
-        self.title_label = ctk.CTkLabel(
-            self.menu_card, 
-            text="Fish le poisson", 
-            font=("arial", 24, "bold"),
-            text_color="#1f3323"
-        )
-        self.title_label.pack(pady=(25, 5), padx=25)
-
-        subtitle = ctk.CTkLabel(
-            self.menu_card, 
-            text="Pêchez les tous!", 
-            font=("arial", 16, "italic"),
-            text_color="#52796f"
-        )
-        subtitle.pack(pady=(0, 20))
 
         # boutons
-        btn_w = 200
-        btn_h = 38
+        btn_w = 125
+        btn_h = 40
         btn_font = ("arial", 13, "bold")
-        btn_rad = 10
+        btn_rad = 0
+        pady = 55
+        padx = 5
 
+
+        #grid
+        if self.master.user.getUserName() is not None:
+            self.grid_columnconfigure((0, 1,2,3,4,5,6), weight=1)
+        else:
+            self.grid_columnconfigure((0, 1,2,3,4,5), weight=1)  
+
+        self.grid_rowconfigure(0, weight=1) 
+
+        current_col = 1
         
         if self.master.user.getUserName() is not None:
-            self.play_btn = ctk.CTkButton(self.menu_card, text='Continuer', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#3d5a45", hover_color="#2c4232", command=self.on_play)
-            self.play_btn.pack(pady=5)
+            self.play_btn = ctk.CTkButton(self, text='Continuer', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#3d5a45", hover_color="#2c4232", command=self.on_play)
+            self.play_btn.grid(row = 0, column = current_col, padx = padx, pady = pady, sticky = 's')
 
-            self.new_play_btn = ctk.CTkButton(self.menu_card, text='Nouvelle Partie', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#b12626", hover_color="#851c1c", command=self.on_new_play)
-            self.new_play_btn.pack(pady=5)
+            current_col +=1
+
+            self.new_play_btn = ctk.CTkButton(self, text='Nouvelle Partie', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#b12626", hover_color="#851c1c", command=self.on_new_play)
+            self.new_play_btn.grid(row = 0, column = current_col, padx = padx, pady = pady, sticky = 's')
+            current_col +=1
         else:
-            self.play_btn = ctk.CTkButton(self.menu_card, text='Nouvelle Partie', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#3d5a45", hover_color="#2c4232", command=self.on_new_play)
-            self.play_btn.pack(pady=5)
+            self.play_btn = ctk.CTkButton(self, text='Nouvelle Partie', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#3d5a45", hover_color="#2c4232", command=self.on_new_play)
+            self.play_btn.grid(row = 0, column = current_col, padx = padx, pady = pady, sticky = 's')
+            current_col +=1
 
-        self.load_btn = ctk.CTkButton(self.menu_card, text='Charger', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#52796f", hover_color="#3d5a45", command=self.on_load)
-        self.load_btn.pack(pady=5)
+        self.load_btn = ctk.CTkButton(self, text='Charger', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#52796f", hover_color="#3d5a45", command=self.on_load)
+        self.load_btn.grid(row = 0, column = current_col, padx = padx, pady = pady, sticky = 's')
+        current_col +=1
 
-        self.credit_btn = ctk.CTkButton(self.menu_card, text='Crédits', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#52796f", hover_color="#3d5a45", command=self.credit_frame)
-        self.credit_btn.pack(pady=5)
+        self.credit_btn = ctk.CTkButton(self, text='Crédits', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#52796f", hover_color="#3d5a45", command=self.credit_frame)
+        self.credit_btn.grid(row = 0, column = current_col, padx = padx, pady = pady, sticky = 's')
+        current_col +=1
 
-        self.quit_btn = ctk.CTkButton(self.menu_card, text='Quitter', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#8b3a3a", hover_color="#632525", command=self.master.on_closing)    
-        self.quit_btn.pack(pady=(5, 25))
+        self.quit_btn = ctk.CTkButton(self, text='Quitter', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#8b3a3a", hover_color="#632525", command=self.master.on_closing)    
+        self.quit_btn.grid(row = 0, column = current_col, padx = padx, pady = pady, sticky = 's')
+        current_col +=1
 
     def on_play(self):
         self.master.show_frame(GameScreen)
@@ -139,7 +136,7 @@ class newGameScreen(ctk.CTkFrame):
         self.button.pack(pady=(15, 25))
 
     def on_next(self):
-        name = self.entry.get().strip()
+        name = self.entry.get().strip() ##enleve les espaces
         
         if name == "":
             self.label.configure(text = 'Veuillez entrer un nom valide !', text_color="#b12626")
@@ -148,6 +145,12 @@ class newGameScreen(ctk.CTkFrame):
             self.master.user.setUserName(name)
             self.master.show_frame(GameScreen)
             
+##La classe qui gère le jeu, 
+#Les options, les différents onglets
+#Chaque onglet s'occupe de différents aspects du jeu
+##main est le jeu principal, avec le bouton et la gallerie des poissons
+##stats affiche un graphique des statistiques
+##et shop appelle la classe shopFrame, qui elle a également des onglets
 
 class GameScreen(ctk.CTkFrame):
     def __init__(self, master):
@@ -210,9 +213,7 @@ class GameScreen(ctk.CTkFrame):
                                       font=("arial", 15, 'bold'))
         self.game_btn.pack(padx=(0, 10), side='left')
 
-        """
-        NOUVEAUTÉ: BOUTON SHOP
-        """
+        
         #Bouton Magasin
         self.shop_btn = ctk.CTkButton(self.top_menu,
                                       text='Magasin',
@@ -238,6 +239,36 @@ class GameScreen(ctk.CTkFrame):
                                        text_color="#FFFFFF",
                                        font=("arial", 15, 'bold'))
         self.stats_btn.pack(padx=(0, 10), side='left')
+
+
+        if self.master.is_muted:
+            mute_text = "Musique : OFF"
+        else:
+            mute_text = "Musique : ON"
+        
+        self.mute_btn = ctk.CTkButton(
+            self.top_menu,
+            text=mute_text,
+            command=self.on_toggle_music,
+            width=140,
+            height=32,
+            fg_color="#6B7385",
+            hover_color="#57586E",
+            corner_radius=8,
+            text_color="#FFFFFF",
+            font=("arial", 15, 'bold')
+        )
+        self.mute_btn.pack(side='right')
+
+    def on_toggle_music(self):
+        is_muted = self.master.toggle_music()
+
+        if is_muted:
+            mute_text = "Musique : OFF"
+        else:
+            mute_text = "Musique : ON"
+
+        self.mute_btn.configure(text=mute_text)
 
     def on_select(self, choice):
         if choice == 'Sauvegarder':
@@ -386,7 +417,7 @@ class GameScreen(ctk.CTkFrame):
         ##bouton de pêche
         self.fish_button = ctk.CTkButton(self.center_panel, 
                                          text = 'Lancer la ligne', 
-                                         font = ('ariel',13, 'bold'),
+                                         font = ('arial',13, 'bold'),
                                          command = self.on_fishing,
                                          height=45,
                                          width=220,
@@ -453,17 +484,20 @@ class GameScreen(ctk.CTkFrame):
 
         self.current_selected_name = None
 
-    #Puisque la class StatsPlot n'est pas fonctionnelle et la remise est bientôt
     def create_stats_panel(self):
         #stats du joueur
-        nb_fishes = self.master.user.getUserNbFish()
         nb_junk = self.master.user.getUserNbTrash()
 
         #liste des poissons différents attrapés
         found_fishes = []
+        found_fishes_rarity = []
         for x in self.master.user.getUserTotalInventory():
-            if x.isFish and x.name not in found_fishes:
-                found_fishes.append(x.name)
+            if x.isFish:
+                found_fishes_rarity.append(x.getRarity()) #pour stats du joueur
+
+                if x.name not in found_fishes:
+                    found_fishes.append(x.getName())
+                
 
         total_fishes = len(self.master.data.getFishNameList())
         found = len(found_fishes)
@@ -475,10 +509,33 @@ class GameScreen(ctk.CTkFrame):
         # graphique 1 - Total des prises
         ax1 = plt.subplot(1, 2, 1)
         ax1.set_facecolor("#dee6ed")
-        ax1.bar(["Poissons", "Déchets"], [nb_fishes, nb_junk], color=["#66ce7f", "#a0816c"])
+
+        list_rarity = ['common','uncommon', 'rare', 'epic', 'legendary']
+        y_current_rarity = 0
+        y_bottom = 0
+        yticks_list = []
+
+        for i in list_rarity:
+            y_bottom += y_current_rarity
+            y_current_rarity = found_fishes_rarity.count(i)
+        
+            ax1.bar("Poissons", 
+                    y_current_rarity, 
+                    bottom = y_bottom,
+                    color=self.master.data.getRarityColor(i),
+                    label = i.capitalize())
+            yticks_list.append(y_current_rarity+y_bottom)
+
+        ax1.bar('Déchets', nb_junk, color ="#a0816c", label = 'Déchets')
+        yticks_list.append(nb_junk)
+        yticks_list.append(0)
+        
+        ax1.set_yticks(yticks_list)
+        ax1.grid(axis='y')
+
         ax1.set_title("Total des prises")
-        #force que ce soit des entiers pour l'axe des y
-        ax1.yaxis.get_major_locator().set_params(integer=True)
+        ax1.legend()
+        
 
         #graphique 2 -Carnet de pêche
         ax2 = plt.subplot(1, 2, 2)
@@ -523,6 +580,19 @@ class GameScreen(ctk.CTkFrame):
                 print("Partie chargée depuis", path)
 
     def refresh_after_load(self):
+        #arrete le timer s'il roulait encore
+        if self.fishing_timer is not None:
+            self.fishing_timer.stop()
+        #cancel tous les after    
+        for job_attr in ('wait_job', 'escape_job', 'reset_job'):
+          job = getattr(self, job_attr, None)
+          if job is not None:
+              self.after_cancel(job)
+              setattr(self, job_attr, None)
+        #reset le ui
+        self.normal_fish_button()
+
+
         #met a jour le ui
         self.user_name_label.configure(text = self.master.user.getUserName())
         self.user_level_label.configure(text = f'Niveau : {self.master.user.getUserLevel()}')
@@ -586,7 +656,7 @@ class GameScreen(ctk.CTkFrame):
 
         # Cacher tous les containers
         if hasattr(self, 'main_container') and self.main_container.winfo_exists():
-            self.main_container.pack_forget()
+            self.main_container.pack_forget() #n'est pas détruit car n'est pas nécessaire, et cela prend moi de temps au joueur
         
         if hasattr(self, 'stats_container') and self.stats_container.winfo_exists():
             self.stats_container.pack_forget()
@@ -607,8 +677,8 @@ class GameScreen(ctk.CTkFrame):
             self.create_stats_panel()
 
         elif target_name == 'shop':    
-            self.shop_btn.configure(state = 'disabled')     
-            self.shop_container = shopFrame(self)
+            self.shop_btn.configure(state = 'disabled') #Pendant le chargement long du magasin, le bouton ne peut plus être cliqué dessus  
+            self.shop_container = shopFrame(self)       #Car si on appelle la fonction plusieurs fois rapidement, son chargement est encore plus long
             self.shop_container.pack(expand=True, fill="both", padx=10, pady=5)
 
             self.shop_btn.configure(state = 'normal')            
@@ -620,7 +690,6 @@ class GameScreen(ctk.CTkFrame):
 
             for i in self.gallery_dict.values():
                 i.configure(border_width = 0)
-            print(fish_name)
             #ajouter une bordure verte
             self.gallery_dict[fish_name].configure(border_width = 5)
 
@@ -644,7 +713,7 @@ class GameScreen(ctk.CTkFrame):
             original_img = Image.open(path)
 
             enhancer = ImageEnhance.Brightness(original_img)
-            dark_img = enhancer.enhance(0.15)
+            dark_img = enhancer.enhance(0.10)
 
             ctk_dark_img = ctk.CTkImage(light_image=dark_img, 
                                             dark_image=dark_img, 
@@ -690,6 +759,7 @@ class GameScreen(ctk.CTkFrame):
 
         self.master.play_sound(r"assets/water-splash.wav")
 
+        #appelle la fonction fishing
         self.fishing = fishing(self.master.data, self.master.user)
 
         self.fish_button.configure(text = "Patientez...", state = 'disabled')
@@ -708,16 +778,20 @@ class GameScreen(ctk.CTkFrame):
             state = 'normal',
             command = self.on_reel_click
         )
+        #joue un son pour que le joueur débute à cliquer
         self.master.play_sound(r"assets/bite.wav")
 
 
     def on_reel_click(self):
+
+        #est mise à jour à chaque clic, alors peut vérifier à chaque clic si c'est attrapé
 
         if self.fishing_timer is not None and self.fishing_timer.getIsFinished():
             return
 
         isCaught = self.fishing.isCaught()
         if self.fishing.getRatio() > 0.5 :
+            #Le bouton upgrade pour signifier au joueur qu'il s'approche du nombre de clics nécessaires
             self.fish_button.configure(text = "Presque...")
         
         self.reel_bar.set(self.fishing.getRatio())  
@@ -780,7 +854,7 @@ class GameScreen(ctk.CTkFrame):
             
     def normal_fish_button(self):
         self.fish_button.configure(text = 'Lancer la ligne', 
-                                    font = ('ariel',13, 'bold'),
+                                    font = ('arial',13, 'bold'),
                                     command = self.on_fishing,
                                     state = 'normal',
                                     fg_color="#dee6ed")
@@ -807,7 +881,7 @@ class CreditScreen(ctk.CTkFrame):
         self.scroll_frame = ctk.CTkScrollableFrame(self)
         self.scroll_frame.pack(expand = True, fill = 'both')
 
-        self.label = ctk.CTkLabel(self.scroll_frame, text = 'Crédits', font = ('ariel', 24, 'bold'))
+        self.label = ctk.CTkLabel(self.scroll_frame, text = 'Crédits', font = ('arial', 24, 'bold'))
         self.label.pack(pady = 20)
 
         
@@ -860,29 +934,15 @@ class CreditScreen(ctk.CTkFrame):
         source_label.pack(pady=(15, 10))
 
         sources_text = (
-            "\n• Gouvernement de l'Ontario (Guides et fiches fauniques)\n"
-            "  - Guide de pêche : https://files.ontario.ca/environment-and-energy/fishing/198234.pdf\n"
-            "  - Grand brochet : https://www.ontario.ca/fr/page/grand-brochet\n"
-            "  - Achigan à petite bouche : https://www.ontario.ca/fr/page/achigan-petite-bouche\n"
-            "  - Perchaude : https://www.ontario.ca/fr/page/perchaude\n"
-            "  - Crapet arlequin : https://www.ontario.ca/fr/page/crapet-arlequin\n"
-            "  - Crapet de roche : https://www.ontario.ca/fr/page/crapet-de-roche\n\n"
-            "• Gouvernement du Québec (Faune et ressources naturelles)\n"
-            "  - Doré jaune : https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/animaux-sauvages-quebec/fiches-especes-fauniques/dore-jaune\n"
-            "  - Crapet-soleil : https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/animaux-sauvages-quebec/fiches-especes-fauniques/crapet-soleil\n\n"
-            "• Gouvernement du Canada (Pêches et Océans)\n"
-            "  - Profil du grand brochet : https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/northernpike-grandbrochet-fra.html\n\n"
-            "• Fishipedia (Encyclopédie des poissons d'eau douce)\n"
-            "  - Poissons de lac : https://www.fishipedia.fr/fr/poissons/biotopes/lac?pg=4\n\n"
-            "• Aquareap\n"
-            "  - Acapoeta tanganicae : https://aquareap.com/fish/acapoeta-tanganicae\n\n"
-            "• Wikipedia\n"
-            "  - Catfish : https://en.wikipedia.org/wiki/Catfish\n\n"
-            "• Outils de génération & Références de code\n"
-            "  - Random Object Generator : https://perchance.org/object\n"
-            "  - GeeksforGeeks (Intégration Matplotlib Tkinter) : https://www.geeksforgeeks.org/python/how-to-embed-matplotlib-charts-in-tkinter-gui/\n\n"
-            "• Illustration par mon amie"
-        )
+                        "\n• Informations sur les espèces\n"
+                        "  - Gouvernements du Canada, du Québec et de l'Ontario \n"
+                        "  - Fishipedia, Aquareap et Wikipédia\n\n"
+                        "• Outils et références techniques\n"
+                        "  - Perchance (générateur d'objets aléatoires)\n"
+                        "  - GeeksforGeeks (intégration de Matplotlib avec Tkinter)\n\n"
+                        "• Visuels\n"
+                        "  - Illustration par mon amie"
+                        )
 
         sources_name_label = ctk.CTkLabel(
             self.scroll_frame, 
@@ -929,6 +989,7 @@ class MainApp(ctk.CTk):
 
         self.sounds = {}
 
+        self.is_muted = False
         pygame.mixer.init()
         try:
             pygame.mixer.music.load(r"assets/music.wav") 
@@ -984,6 +1045,20 @@ class MainApp(ctk.CTk):
 
         except Exception as e:
             print(e)
+
+    def toggle_music(self):
+        if not pygame.mixer.get_init():
+            return self.is_muted
+        try:
+            if self.is_muted:
+                pygame.mixer.music.unpause()
+                self.is_muted = False
+            else:
+                pygame.mixer.music.pause()
+                self.is_muted = True
+        except Exception as e:
+            print(e)
+        return self.is_muted
 
 
 
