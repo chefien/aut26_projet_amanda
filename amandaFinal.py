@@ -4,43 +4,49 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import numpy as np
 
 from classe_khadija import ImageConfig, GifImage
-from classes_Émilie import Catch, Timer
+from classes_Émilie import Catch
+
+
 
 class shopFrame(ctk.CTkFrame):
+
     def __init__(self, master):
         super().__init__(master, fg_color="#9fb498", corner_radius=0)
         self.master_app = master.master #MainApp (.user et .data)
         self.game_screen = master
 
+        self.bg_box = ctk.CTkFrame(self, fg_color="#817f6a", corner_radius=0)
+        self.bg_box.pack(expand=True, fill="both", padx=20, pady=(15, 5))
+
         #### (Vente | Achats | Comparaison) ###
 
-        self.nav_frame = ctk.CTkFrame(self, fg_color="#9fb498", height=50, corner_radius=10)
-        self.nav_frame.pack(fill="x", padx=20, pady=(5,0))
+        self.nav_frame = ctk.CTkFrame(self.bg_box, fg_color="#817f6a", height=50, corner_radius=0)
+        self.nav_frame.pack(fill="x")
 
         self.current_fishes_sale = []
 
         btn_font = ("arial", 14, "bold") #comme ca c'est pareil partout
         ##vente
-        self.btn_vente = ctk.CTkButton(self.nav_frame, text="vente", font=btn_font, fg_color="#f1e9c8", text_color="#000000", hover_color="#e2dbc0", command=lambda: self.switch_shop_tab("vente"))
-        self.btn_vente.pack(side="left", padx=20)
+        self.btn_vente = ctk.CTkButton(self.nav_frame, text="vente", font=btn_font, fg_color="#fdfbf2", text_color="#000000", hover_color="#e2dbc0", command=lambda: self.switch_shop_tab("vente"))
+        self.btn_vente.pack(side="left", padx=20,pady=(15, 5))
         ##achat
-        self.btn_shop = ctk.CTkButton(self.nav_frame, text="achats", font=btn_font, fg_color="#f1e9c8", text_color="#000000", hover_color="#e2dbc0", command=lambda: self.switch_shop_tab("achats"))
-        self.btn_shop.pack(side="left", padx=20)
+        self.btn_shop = ctk.CTkButton(self.nav_frame, text="achats", font=btn_font, fg_color="#fdfbf2", text_color="#000000", hover_color="#e2dbc0", command=lambda: self.switch_shop_tab("achats"))
+        self.btn_shop.pack(side="left", padx=20,pady=(15, 5))
         ##comparaison
-        self.btn_comparaison = ctk.CTkButton(self.nav_frame, text="comparaison prix de ventes", font=btn_font, fg_color="#f1e9c8", text_color="#000000", hover_color="#e2dbc0", command=lambda: self.switch_shop_tab("comparaison"))
-        self.btn_comparaison.pack(side="left", padx=20)
+        self.btn_comparaison = ctk.CTkButton(self.nav_frame, text="comparaison prix de ventes", font=btn_font, fg_color="#fdfbf2", text_color="#000000", hover_color="#e2dbc0", command=lambda: self.switch_shop_tab("comparaison"))
+        self.btn_comparaison.pack(side="left", padx=20,pady=(15, 5))
 
 
         # le container pour tout
-        self.content_container = ctk.CTkFrame(self, fg_color="#9fb498")
-        self.content_container.pack(expand=True, fill="both", padx=20, pady=(5,10))
+        self.content_container = ctk.CTkFrame(self.bg_box, fg_color="#817f6a", corner_radius=0)
+        self.content_container.pack(expand=True, fill="both", ipady = 5, ipadx = 5)
 
         self.content_container.grid_columnconfigure(0, weight=3) # gauche
         self.content_container.grid_columnconfigure(1, weight=1) #droite (plus petit)
         self.content_container.grid_rowconfigure(0, weight=1)
 
         # le container de gauche
-        self.left_view_container = ctk.CTkFrame(self.content_container, fg_color="#dee6ed", corner_radius=10)
+        self.left_view_container = ctk.CTkFrame(self.content_container, fg_color="#817f6a", corner_radius=10)
         self.left_view_container.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
 
         # le container de droite 
@@ -49,7 +55,7 @@ class shopFrame(ctk.CTkFrame):
         # la vue de defaut est celui de vente
 
         self.switch_shop_tab('vente')
-
+        self.dialogue_lbl.configure(text="- Bienvenue!")
 
     def switch_shop_tab(self, tab_name):
         # detruit ce qui se trouve dans le left container
@@ -59,12 +65,15 @@ class shopFrame(ctk.CTkFrame):
 
         if tab_name == "vente":
             self.create_vente_view()
+            self.dialogue_lbl.configure(text="- Montre moi tes poissons!")
 
         elif tab_name == "achats":
             self.create_shop_view()
+            self.dialogue_lbl.configure(text="- Voici ce que j'ai à vendre!")
 
         elif tab_name == "comparaison":
             self.create_comparaison_view()
+            self.dialogue_lbl.configure(text="- Mes prix du marché!")
 
         self.reset_shop_ui(tab_name)
 
@@ -95,12 +104,12 @@ class shopFrame(ctk.CTkFrame):
         self.left_view_container.grid_rowconfigure(0, weight=1)
 
         # inventaire des poissons
-        self.inv_frame = ctk.CTkScrollableFrame(self.left_view_container, fg_color="#dee6ed")
+        self.inv_frame = ctk.CTkScrollableFrame(self.left_view_container, fg_color="#817f6a")
         self.inv_frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         
 
         # tous les poissons du poisson choisis
-        self.selection_frame = ctk.CTkScrollableFrame(self.left_view_container, fg_color="#f5f2eb")
+        self.selection_frame = ctk.CTkScrollableFrame(self.left_view_container, fg_color="#ebeae3")
         self.selection_frame.grid(row=0, column=1, sticky="nsew", padx=10, pady=10)
         
         self.sel_title = ctk.CTkLabel(self.selection_frame, 
@@ -242,9 +251,10 @@ class shopFrame(ctk.CTkFrame):
         self.update_sale_button()
 
     def confirm_sale(self):
-        #add money
-        #remove fishes from inventory
-
+        #ajoute de l'argent
+        #enleve poisson de l'inventaire
+        self.master_app.play_sound(r"assets/pay.wav")
+        self.dialogue_lbl.configure(text="- Miam !")
         self.master_app.user.addUserMoney(self.get_sale_amount())
 
         newInventory = [fish for fish in self.master_app.user.getUserInventory() if fish not in self.current_fishes_sale]
@@ -304,7 +314,7 @@ class shopFrame(ctk.CTkFrame):
         self.left_view_container.grid_columnconfigure(0, weight=1)
         self.left_view_container.grid_rowconfigure(0, weight=1)
 
-        self.shop_scroll = ctk.CTkScrollableFrame(self.left_view_container, fg_color="#dee6ed")
+        self.shop_scroll = ctk.CTkScrollableFrame(self.left_view_container, fg_color="#ebeae3")
         self.shop_scroll.pack(fill="both", expand=True, padx=10, pady=10)
         self.shop_scroll.grid_columnconfigure(0, weight=1)
         self.shop_scroll.grid_columnconfigure(1, weight=1)
@@ -355,8 +365,10 @@ class shopFrame(ctk.CTkFrame):
         price = int(info["price"])
 
         if self.master_app.user.getUserMoney() >= price:
+            self.dialogue_lbl.configure(text="- Voici ce que j'ai à vendre!")
             self.action_btn.configure(text=f"Acheter\n({price}$)", command=self.confirm_purchase)
         else:
+            self.dialogue_lbl.configure(text="- Tu n'as pas assez d'argent, revient plus tard !")
             self.action_btn.configure(text=f"Pas assez!\n({price}$)", command=None)
 
     def confirm_purchase(self):
@@ -369,6 +381,9 @@ class shopFrame(ctk.CTkFrame):
 
         if user.getUserMoney() < price or self.selected_card_id in user.getPurchasedUpgrades():
             return
+        
+        self.master_app.play_sound(r"assets/pay.wav")
+        self.dialogue_lbl.configure(text="- :) ")
 
         user.addUserMoney(-price)
         user.getPurchasedUpgrades().append(self.selected_card_id)
@@ -383,7 +398,7 @@ class shopFrame(ctk.CTkFrame):
             user.setClickMult(user.getClickMult() * int(amount))
 
         self.money_label.configure(text=f"Poissonnier\nargent: {user.getUserMoney()} $")
-        self.dialogue_lbl.configure(text="- merci pour ton achat !")
+        self.dialogue_lbl.configure(text="- Merci pour ton achat !")
         self.card_shop_dict[self.selected_card_id].configure(state = 'disabled',border_width=0 ,text=f"{info['text']}\n\nAcheté !")
 
         self.reset_shop_ui("achats")
@@ -392,11 +407,12 @@ class shopFrame(ctk.CTkFrame):
 
     ##graphique
     def create_comparaison_view(self):
-        graph_title = ctk.CTkLabel(self.left_view_container, text="Prix moyen par type de poisson", font=("arial", 18, "bold"))
+        graph_title = ctk.CTkLabel(self.left_view_container, text="Prix moyen par type de poisson", font=("arial", 18, "bold"),
+                                   fg_color='#ebeae3')
         graph_title.pack(pady=(15, 5))
 
-        fig, ax = plt.subplots(figsize=(5, 4), facecolor="#dee6ed",)
-        ax.set_facecolor("#f5f2eb")
+        fig, ax = plt.subplots(figsize=(5, 4), facecolor="#ebeae3",)
+        ax.set_facecolor("#ebeae3")
         
         self.create_graph()
 
@@ -415,7 +431,7 @@ class shopFrame(ctk.CTkFrame):
     ##matplotlib graph##
 
     def create_graph(self):
-        ##check s'il y a un bonus aux pric
+        ##check s'il y a un bonus aux prix
         apply_bonus = self.master_app.user.getSellMult() > 1
 
         #types de poissons
@@ -509,7 +525,7 @@ class shopFrame(ctk.CTkFrame):
     #######################################
 
     def create_right_panel(self):
-        right_panel = ctk.CTkFrame(self.content_container, fg_color="#5f665a", corner_radius=10)
+        right_panel = ctk.CTkFrame(self.content_container, fg_color="#817f6a", corner_radius=10)
         right_panel.grid(row=0, column=1, sticky="nsew")
 
         # montre l'argent
@@ -524,7 +540,11 @@ class shopFrame(ctk.CTkFrame):
         self.vendor_gif.pack(expand=True, fill="both")
 
         #modifie dependant de ce qui se passe
-        self.dialogue_lbl = ctk.CTkLabel(right_panel, text="- bienvenue ! ", font=("arial", 13, "italic"), text_color="#ffffff")
+        self.dialogue_lbl = ctk.CTkLabel(right_panel, 
+                                         text="- Bienvenue ! ", 
+                                         font=("arial", 13, "italic"), 
+                                         text_color="#ffffff",
+                                         wraplength=200)
         self.dialogue_lbl.pack(pady=10)
 
         # bouton qui modifie selon le panel
@@ -593,8 +613,6 @@ class fishing():
 
         def isCaught(self):
             self.clicks_left = max(0, self.clicks_left - self.user.getClickMult()) #si c'est negatif, ca devient 0
-            #change button everytime, returns the text?
-            #self.fish_button.configure(text = f"({self.clicks_left} clics restants)")
             
             self.ratio = (self.total_clicks - self.clicks_left) / self.total_clicks
              

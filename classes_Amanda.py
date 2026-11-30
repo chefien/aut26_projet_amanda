@@ -13,6 +13,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 ##individuel
 from amandaFinal import shopFrame, fishing
+import pygame #sons
 
 
 
@@ -56,8 +57,6 @@ class TitleScreen(ctk.CTkFrame):
         btn_font = ("arial", 13, "bold")
         btn_rad = 10
 
-        TEMP_btn = ctk.CTkButton(self.menu_card, text='QUICK PLAY', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#3d5a45", hover_color="#2c4232", command=self.TEMP_on_quick_play)
-        TEMP_btn.pack(pady=5)
         
         if self.master.user.getUserName() is not None:
             self.play_btn = ctk.CTkButton(self.menu_card, text='Continuer', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#3d5a45", hover_color="#2c4232", command=self.on_play)
@@ -77,11 +76,6 @@ class TitleScreen(ctk.CTkFrame):
 
         self.quit_btn = ctk.CTkButton(self.menu_card, text='Quitter', font=btn_font, width=btn_w, height=btn_h, corner_radius=btn_rad, fg_color="#8b3a3a", hover_color="#632525", command=self.master.on_closing)    
         self.quit_btn.pack(pady=(5, 25))
-
-    def TEMP_on_quick_play(self):
-        self.master.user = User()
-        self.master.user.setUserName("username")
-        self.master.show_frame(GameScreen)
 
     def on_play(self):
         self.master.show_frame(GameScreen)
@@ -182,48 +176,68 @@ class GameScreen(ctk.CTkFrame):
     # La barre d'en haut (menu)#
     ############################
     def create_top_bar(self):
-       self.top_menu = ctk.CTkFrame(self, bg_color = 'transparent')
-       self.top_menu.pack(side="top", fill="x", padx=10, pady=(10, 5))
+        self.top_menu = ctk.CTkFrame(self, bg_color='transparent')
+        self.top_menu.pack(side="top", fill="x", padx=10, pady=(10, 5))
 
-       ####Boutons#####
-       self.option_menu = ctk.CTkOptionMenu(self.top_menu,
-                                        values = ['Sauvegarder','Charger','Retourner au menu principal'],
-                                        command = self.on_select,
-                                        fg_color="#52796f",
-                                        button_color="#3d5a45",
-                                        button_hover_color="#314837"
-                                        )
-       self.option_menu.pack(padx = (0,10), side = 'left')
-       self.option_menu.set('Options')
+        ####Boutons#####
+        self.option_menu = ctk.CTkOptionMenu(self.top_menu,
+                                             values=['Sauvegarder', 'Charger', 'Retourner au menu principal'],
+                                             command=self.on_select,
+                                             width=165,
+                                             height=32,
+                                             corner_radius=8,
+                                             fg_color="#6B8573",
+                                             button_color="#576E5E",
+                                             button_hover_color="#495C4F",
+                                             dropdown_fg_color="#6B8573",
+                                             dropdown_hover_color="#576E5E",
+                                             dropdown_text_color="#FFFFFF",
+                                             text_color="#FFFFFF",
+                                             font=("arial", 15, 'bold'))
+        self.option_menu.pack(padx=(0, 10), side='left')
+        self.option_menu.set('Options')
 
-      #Bouton Jeu
-       self.game_btn = ctk.CTkButton(self.top_menu, 
-                                      text = 'Jeu', 
-                                      command = self.on_return_game,
-                                      fg_color="#55B953", 
-                                      hover_color="#479c5a", 
-                                      corner_radius=8, 
-                                      text_color="#100f0f",
-                                      font = ("arial", 15, 'bold'))
-       
-       self.game_btn.pack(padx = 5, side = 'left') 
+        #Bouton Jeu
+        self.game_btn = ctk.CTkButton(self.top_menu,
+                                      text='Jeu',
+                                      command=self.on_return_game,
+                                      width=165,
+                                      height=32,
+                                      fg_color="#6B8573",
+                                      hover_color="#576E5E",
+                                      corner_radius=8,
+                                      text_color="#FFFFFF",
+                                      font=("arial", 15, 'bold'))
+        self.game_btn.pack(padx=(0, 10), side='left')
 
-       """
-       NOUVEAUTÉ: BOUTON SHOP
-       """ 
-       #Bouton Magasin
-       self.shop_btn = ctk.CTkButton(self.top_menu, 
-                                     text = 'Magasin', 
-                                     command = self.on_shop,
-                                     fg_color="#30B2A1", 
-                                     hover_color="#37a395", 
-                                     corner_radius=8,
-                                     font = ("arial", 15, 'bold'))
-       self.shop_btn.pack(padx = 10, side = 'left')
+        """
+        NOUVEAUTÉ: BOUTON SHOP
+        """
+        #Bouton Magasin
+        self.shop_btn = ctk.CTkButton(self.top_menu,
+                                      text='Magasin',
+                                      command=self.on_shop,
+                                      width=165,
+                                      height=32,
+                                      fg_color="#6B8573",
+                                      hover_color="#576E5E",
+                                      corner_radius=8,
+                                      text_color="#FFFFFF",
+                                      font=("arial", 15, 'bold'))
+        self.shop_btn.pack(padx=(0, 10), side='left')
 
-       #Bouton Stats
-       self.stats_btn = ctk.CTkButton(self.top_menu, text = 'Statistiques du jeu', command = self.on_stats,fg_color="#5297A8", hover_color="#3773a3", corner_radius=8)
-       self.stats_btn.pack(padx = 10, side = 'left')
+        #Bouton Stats
+        self.stats_btn = ctk.CTkButton(self.top_menu,
+                                       text='Statistiques du jeu',
+                                       command=self.on_stats,
+                                       width=165,
+                                       height=32,
+                                       fg_color="#6B8573",
+                                       hover_color="#576E5E",
+                                       corner_radius=8,
+                                       text_color="#FFFFFF",
+                                       font=("arial", 15, 'bold'))
+        self.stats_btn.pack(padx=(0, 10), side='left')
 
     def on_select(self, choice):
         if choice == 'Sauvegarder':
@@ -353,11 +367,6 @@ class GameScreen(ctk.CTkFrame):
                                     font=('arial', 15, 'bold'))
         environment_name_label.pack(padx = 5, pady = 5,side = 'left')
         
-
-        #NE FONCTIONNE PAS POUR L'INSTANT
-        ##le gif de l'environnement
-        #environment_gif = GifImage(self.center_panel,"assets/ocean.gif", 100, 100, 5)
-        #environment_gif.pack(pady = 5, padx = 5)
         path = r"assets/Enviro.png"
         environment_img = ImageConfig(path,360,360)
         self.environment_label = ctk.CTkLabel(self.center_panel, image=environment_img.getImage(),text = '')
@@ -597,9 +606,12 @@ class GameScreen(ctk.CTkFrame):
             self.stats_container.pack(expand=True, fill="both", padx=10, pady=5)
             self.create_stats_panel()
 
-        elif target_name == 'shop':
+        elif target_name == 'shop':    
+            self.shop_btn.configure(state = 'disabled')     
             self.shop_container = shopFrame(self)
             self.shop_container.pack(expand=True, fill="both", padx=10, pady=5)
+
+            self.shop_btn.configure(state = 'normal')            
 
 
     def selected_fish(self,fish_name):
@@ -675,6 +687,9 @@ class GameScreen(ctk.CTkFrame):
                     label.pack(pady = 5, padx = 10, anchor = 'w')
 
     def on_fishing(self):
+
+        self.master.play_sound(r"assets/water-splash.wav")
+
         self.fishing = fishing(self.master.data, self.master.user)
 
         self.fish_button.configure(text = "Patientez...", state = 'disabled')
@@ -693,9 +708,13 @@ class GameScreen(ctk.CTkFrame):
             state = 'normal',
             command = self.on_reel_click
         )
+        self.master.play_sound(r"assets/bite.wav")
 
 
     def on_reel_click(self):
+
+        if self.fishing_timer is not None and self.fishing_timer.getIsFinished():
+            return
 
         isCaught = self.fishing.isCaught()
         if self.fishing.getRatio() > 0.5 :
@@ -704,6 +723,8 @@ class GameScreen(ctk.CTkFrame):
         self.reel_bar.set(self.fishing.getRatio())  
 
         if isCaught:
+
+            self.master.play_sound(r"assets/reel.wav")
 
             catch_name = self.fishing.getCatch().getName()
 
@@ -732,7 +753,8 @@ class GameScreen(ctk.CTkFrame):
             self.reset_job = self.after(3000, self.normal_fish_button)
 
     def on_escaped(self):
-        if not self.fishing.getClicksLeft() >0:
+        if  self.fishing.getClicksLeft() >0:
+            self.master.play_sound(r"assets/reel.wav")
             self.fish_button.configure(text = "Le poisson s'est échappé...", state = 'disabled')
             self.reset_job = self.after(3000, self.normal_fish_button)          
 
@@ -825,7 +847,7 @@ class CreditScreen(ctk.CTkFrame):
 
         due_info_label = ctk.CTkLabel(
             self.scroll_frame, 
-            text="Ala Antabli\n16 novembre 2026", 
+            text="Ala Antabli\n1 décembre 2026", 
             font=("arial", 16)
         )
         due_info_label.pack(pady=10)
@@ -858,7 +880,8 @@ class CreditScreen(ctk.CTkFrame):
             "  - Catfish : https://en.wikipedia.org/wiki/Catfish\n\n"
             "• Outils de génération & Références de code\n"
             "  - Random Object Generator : https://perchance.org/object\n"
-            "  - GeeksforGeeks (Intégration Matplotlib Tkinter) : https://www.geeksforgeeks.org/python/how-to-embed-matplotlib-charts-in-tkinter-gui/"
+            "  - GeeksforGeeks (Intégration Matplotlib Tkinter) : https://www.geeksforgeeks.org/python/how-to-embed-matplotlib-charts-in-tkinter-gui/\n\n"
+            "• Illustration par mon amie"
         )
 
         sources_name_label = ctk.CTkLabel(
@@ -904,6 +927,16 @@ class MainApp(ctk.CTk):
         self.current_frame = None
         self.show_frame(TitleScreen)
 
+        self.sounds = {}
+
+        pygame.mixer.init()
+        try:
+            pygame.mixer.music.load(r"assets/music.wav") 
+            pygame.mixer.music.set_volume(0.1)          
+            pygame.mixer.music.play(-1)                  # loop
+        except Exception as e:
+            print(e)
+
     def center_window(self):
         #permet que la fenêtre se trouve exactement au milieu de l'écran
 
@@ -932,9 +965,26 @@ class MainApp(ctk.CTk):
         self.current_frame.pack(expand = True, fill = 'both')
 
     def on_closing(self):
+        pygame.mixer.quit()
+
         plt.close('all')
         self.destroy()
         sys.exit(0)
+
+    def play_sound(self, path, volume = 0.2):
+        if not pygame.mixer.get_init():
+            pygame.mixer.init() 
+
+        try:
+            if path not in self.sounds:
+                self.sounds[path] = pygame.mixer.Sound(path)
+                self.sounds[path].set_volume(volume)
+
+            self.sounds[path].play()
+
+        except Exception as e:
+            print(e)
+
 
 
     
