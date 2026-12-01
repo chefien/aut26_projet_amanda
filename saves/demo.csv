@@ -1,0 +1,26 @@
+Name,Weight,Size,IsFish,Description,Rarity,TimeFishing,Username,Level,Money,IsSold
+Achigan à petite bouche,1.452,32.4,True,"Longévité : 15 ans, Régime : Carnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Crapet arlequin,0.385,18.2,True,"Longévité : 10 ans, Régime : Omnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Poisson-chat,1.12,31.5,True,"Longévité : 10 ans, Régime : Omnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Poisson-chat,0.84,26.8,True,"Longévité : 10 ans, Régime : Omnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Poisson-chat,1.65,38.4,True,"Longévité : 10 ans, Régime : Omnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Crapet de roche,0.312,19.4,True,"Longévité : 8 ans, Régime : Carnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Crapet de roche,0.41,22.1,True,"Longévité : 8 ans, Régime : Carnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Poisson rouge,0.62,20.5,True,"Longévité : 20 ans, Régime : Omnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Grand brochet,4.25,72.3,True,"Longévité : 15 ans, Régime : Carnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,True
+Doré jaune,2.15,51.2,True,"Longévité : 15 ans, Régime : Carnivore, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Loche de rivière,0.012,9.4,True,"Longévité : 5 ans, Régime : Carnivore benthique, Statut : Préoccupation mineure",common,10,Amanda,4,2200,False
+Citrinellum,0.71,21.3,True,"Longévité : 12 ans, Régime : Omnivore à tendance carnivore, Statut : Préoccupation mineure",uncommon,10,Amanda,4,2200,False
+Citrinellum,0.54,18.6,True,"Longévité : 12 ans, Régime : Omnivore à tendance carnivore, Statut : Préoccupation mineure",uncommon,10,Amanda,4,2200,False
+Perchaude,0.34,21.0,True,"Longévité : 10 ans, Régime : Carnivore, Statut : Préoccupation mineure",uncommon,10,Amanda,4,2200,False
+Truite arc-en-ciel,2.1,46.8,True,"Longévité : 11 ans, Régime : Carnivore, Statut : Préoccupation mineure",uncommon,10,Amanda,4,2200,False
+Amphilophus labiatus,0.64,24.5,True,"Longévité : 10 ans, Régime : Omnivore, Statut : Non évalué",rare,10,Amanda,4,2200,False
+Saumon atlantique,5.8,78.4,True,"Longévité : 10 ans, Régime : Carnivore, Statut : Quasi menacée",rare,10,Amanda,4,2200,False
+Maskinongé,9.4,98.2,True,"Longévité : 20 ans, Régime : Carnivore, Statut : Préoccupation mineure",epic,10,Amanda,4,2200,False
+Esturgeon de Sibérie,22.5,118.6,True,"Longévité : 60 ans, Régime : Carnivore benthique, Statut : En danger critique d'extinction",legendary,10,Amanda,4,2200,False
+Algues,0.18,34.2,False,"Un gros paquet d'algues vertes collées à l'hameçon.",common,10,Amanda,4,2200,False
+Corde,0.45,240.5,False,"Une longue corde détrempée et pleine de nœuds.",common,10,Amanda,4,2200,False
+Botte,0.92,31.4,False,"Une vieille botte pleine de boue. Il manque l'autre.",uncommon,10,Amanda,4,2200,False
+Disque CD,0.018,12.0,False,"Complètement rayé, il ne fonctionnera plus jamais.",uncommon,10,Amanda,4,2200,False
+Clés,0.05,7.8,False,"Un trousseau de clés rouillées. Quelqu'un les cherche sûrement.",rare,10,Amanda,4,2200,False
+Casquette,0.09,22.0,False,"Une casquette délavée perdue par un autre pêcheur.",epic,10,Amanda,4,2200,False
